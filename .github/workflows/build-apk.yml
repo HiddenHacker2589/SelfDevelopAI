@@ -1,0 +1,45 @@
+name: Build SA4C Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Test & Build Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Decode debug keystore
+        run: base64 -d debug.keystore.base64 > debug.keystore
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run unit & Robolectric tests
+        run: ./gradlew :app:testDebugUnitTest -Drobolectric.offline=false
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Upload SA4C Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: sa4c-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

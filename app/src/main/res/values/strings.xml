@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">SA4C</string>
+    <string name="sa4c_subtitle">Autonomous Local-First AI Core</string>
+    <string name="nav_core">Core</string>
+    <string name="nav_modules">Modules</string>
+    <string name="nav_config">Config</string>
+    <string name="nav_audit">Audit</string>
+    <string name="cd_core_banner">SA4C Mother Engine Architecture Blueprint</string>
+</resources>
